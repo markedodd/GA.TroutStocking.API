@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Api", "src\GA.TroutStocking.Api\GA.TroutStocking.Api.csproj", "{7F49A6C1-7A02-4B0E-9E7E-36A3837562AA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Application", "src\GA.TroutStocking.Application\GA.TroutStocking.Application.csproj", "{7C5F97BD-4B6A-49C7-A0A4-7A0B5EBB5A6A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Domain", "src\GA.TroutStocking.Domain\GA.TroutStocking.Domain.csproj", "{CFFB3DCC-3A2F-4A3D-A2D9-A38C7A9D0C4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Infrastructure", "src\GA.TroutStocking.Infrastructure\GA.TroutStocking.Infrastructure.csproj", "{E117D8C2-2A67-4A91-9D0E-2A9A2D1C46C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Api.Tests", "tests\GA.TroutStocking.Api.Tests\GA.TroutStocking.Api.Tests.csproj", "{87EEC7E4-D5E6-4B76-94C8-0B0B6F37C4E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Application.Tests", "tests\GA.TroutStocking.Application.Tests\GA.TroutStocking.Application.Tests.csproj", "{5AD9D04E-8662-4EEC-8C83-7D7B9D7DCE5D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GA.TroutStocking.Infrastructure.Tests", "tests\GA.TroutStocking.Infrastructure.Tests\GA.TroutStocking.Infrastructure.Tests.csproj", "{C0EDB581-8C07-44F6-9E91-9FDF0A8BCE19}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7F49A6C1-7A02-4B0E-9E7E-36A3837562AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F49A6C1-7A02-4B0E-9E7E-36A3837562AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F49A6C1-7A02-4B0E-9E7E-36A3837562AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F49A6C1-7A02-4B0E-9E7E-36A3837562AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C5F97BD-4B6A-49C7-A0A4-7A0B5EBB5A6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C5F97BD-4B6A-49C7-A0A4-7A0B5EBB5A6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C5F97BD-4B6A-49C7-A0A4-7A0B5EBB5A6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C5F97BD-4B6A-49C7-A0A4-7A0B5EBB5A6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFFB3DCC-3A2F-4A3D-A2D9-A38C7A9D0C4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFFB3DCC-3A2F-4A3D-A2D9-A38C7A9D0C4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFFB3DCC-3A2F-4A3D-A2D9-A38C7A9D0C4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFFB3DCC-3A2F-4A3D-A2D9-A38C7A9D0C4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E117D8C2-2A67-4A91-9D0E-2A9A2D1C46C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E117D8C2-2A67-4A91-9D0E-2A9A2D1C46C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E117D8C2-2A67-4A91-9D0E-2A9A2D1C46C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E117D8C2-2A67-4A91-9D0E-2A9A2D1C46C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{87EEC7E4-D5E6-4B76-94C8-0B0B6F37C4E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87EEC7E4-D5E6-4B76-94C8-0B0B6F37C4E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87EEC7E4-D5E6-4B76-94C8-0B0B6F37C4E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87EEC7E4-D5E6-4B76-94C8-0B0B6F37C4E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AD9D04E-8662-4EEC-8C83-7D7B9D7DCE5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AD9D04E-8662-4EEC-8C83-7D7B9D7DCE5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AD9D04E-8662-4EEC-8C83-7D7B9D7DCE5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AD9D04E-8662-4EEC-8C83-7D7B9D7DCE5D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0EDB581-8C07-44F6-9E91-9FDF0A8BCE19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0EDB581-8C07-44F6-9E91-9FDF0A8BCE19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0EDB581-8C07-44F6-9E91-9FDF0A8BCE19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0EDB581-8C07-44F6-9E91-9FDF0A8BCE19}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

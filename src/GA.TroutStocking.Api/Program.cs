@@ -1,16 +1,13 @@
 using GA.TroutStocking.Api.Middleware;
 using GA.TroutStocking.Infrastructure.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
-using Serilog;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Log4Net.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((context, services, loggerConfiguration) =>
-{
-    loggerConfiguration
-        .ReadFrom.Configuration(context.Configuration)
-        .ReadFrom.Services(services);
-});
+builder.Logging.ClearProviders();
+builder.Logging.AddLog4Net("log4net.config");
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

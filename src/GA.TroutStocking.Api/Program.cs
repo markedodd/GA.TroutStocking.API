@@ -1,7 +1,16 @@
 using GA.TroutStocking.Api.Middleware;
 using GA.TroutStocking.Infrastructure.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, loggerConfiguration) =>
+{
+    loggerConfiguration
+        .ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services);
+});
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

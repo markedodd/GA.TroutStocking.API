@@ -1,7 +1,8 @@
+using FluentAssertions;
 using GA.TroutStocking.Application;
+using GA.TroutStocking.Domain;
 using GA.TroutStocking.Infrastructure.Data;
 using GA.TroutStocking.Infrastructure.Repositories;
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -31,18 +32,23 @@ public sealed class WeeklyTroutStockingReadRepositoryTests
     {
         await using var db = CreateDb();
         db.WeeklyTroutStockings.AddRange(
-            new() { Id = 1, StockingDate = new DateOnly(2024, 1, 1), WaterBody = "B", County = "X" },
-            new() { Id = 2, StockingDate = new DateOnly(2024, 1, 2), WaterBody = "B", County = "X" },
-            new() { Id = 3, StockingDate = new DateOnly(2024, 1, 2), WaterBody = "A", County = "X" });
+            new() { Id = 1, ReportDates = "1/2/2026 - 1/6/2026", StockingDate = new DateOnly(2024, 1, 1), WaterBody = "B", County = "X" },
+            new() { Id = 2, ReportDates = "1/2/2026 - 1/6/2026", StockingDate = new DateOnly(2024, 1, 2), WaterBody = "B", County = "X" },
+            new() { Id = 3, ReportDates = "1/2/2026 - 1/6/2026", StockingDate = new DateOnly(2024, 1, 2), WaterBody = "A", County = "X" },
+
+            new() { Id = 12, ReportDates = "2/16/2026 - 2/18/2026", StockingDate = new DateOnly(2026, 2, 16), WaterBody = "D", County = "C2" },
+            new() { Id = 13, ReportDates = "2/16/2026 - 2/18/2026", StockingDate = new DateOnly(2026, 2, 18), WaterBody = "C", County = "C3" });
+
         await db.SaveChangesAsync();
 
         var repo = new WeeklyTroutStockingReadRepository(db);
 
-        var results = await repo.GetByLatestStockingDateAsync(CancellationToken.None);
+        var results = await repo.GetByLatestReportAsync(CancellationToken.None);
 
         results.Should().HaveCount(2);
-        results.All(x => x.StockingDate == new DateOnly(2024, 1, 2)).Should().BeTrue();
-        results.Select(x => x.WaterBody).Should().ContainInOrder("A", "B");
+        results.All(x => x.StockingDate == new DateOnly(2026, 2, 16) || x.StockingDate == new DateOnly(2026, 2, 18)).Should().BeTrue();
+        results.All(x => x.ReportDates == "2/16/2026 - 2/18/2026").Should().BeTrue();
+        results.Select(x => x.WaterBody).Should().ContainInOrder("C", "D");
     }
 
     [Fact]

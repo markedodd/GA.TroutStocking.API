@@ -17,12 +17,12 @@ public sealed class WeeklyTroutStockingService(
         return results.Select(Map).ToArray();
     }
 
-    public async Task<IReadOnlyList<WeeklyTroutStockingDto>> GetLatestDateAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<WeeklyTroutStockingDto>> GetLatestReportAsync(CancellationToken cancellationToken)
     {
-        logger.LogInformation("Service: GetLatestDateAsync called");
-        var results = await repository.GetByLatestStockingDateAsync(cancellationToken);
+        logger.LogInformation("Service: GetLatestReportAsync called");
+        var results = await repository.GetByLatestReportAsync(cancellationToken);
 
-        logger.LogInformation("Service: GetLatestDateAsync returned {Count} records", results.Count);
+        logger.LogInformation("Service: GetLatestReportAsync returned {Count} records", results.Count);
         return results.Select(Map).ToArray();
     }
 

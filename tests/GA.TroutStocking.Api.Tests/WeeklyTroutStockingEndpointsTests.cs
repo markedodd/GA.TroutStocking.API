@@ -34,9 +34,9 @@ public sealed class WeeklyTroutStockingEndpointsTests : IClassFixture<CustomWebA
     }
 
     [Fact]
-    public async Task GetLatestDate_Returns200_OnlyLatestDate_SortedByWaterBody()
+    public async Task GetLatestReport_Returns200_OnlyLatestReport_SortedByWaterBody()
     {
-        var response = await _client.GetAsync("/api/weeklytroutstocking/latest-date");
+        var response = await _client.GetAsync("/api/weeklytroutstocking/latest-report");
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
@@ -46,7 +46,7 @@ public sealed class WeeklyTroutStockingEndpointsTests : IClassFixture<CustomWebA
         var items = payload ?? throw new Xunit.Sdk.XunitException("Response payload was null.");
 
         items.Should().HaveCount(2);
-        items.Select(x => x.WaterBody).Should().ContainInOrder("C", "D");
+        items.Select(x => x.WaterBody).Should().ContainInOrder("E", "F");
     }
 
     [Fact]
@@ -65,7 +65,13 @@ public sealed class WeeklyTroutStockingEndpointsTests : IClassFixture<CustomWebA
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
         var payload = await response.Content.ReadFromJsonAsync<List<DateOnly>>();
-        payload.Should().ContainInOrder(new DateOnly(2024, 1, 3), new DateOnly(2024, 1, 2), new DateOnly(2024, 1, 1));
+        payload.Should().ContainInOrder(
+            new DateOnly(2026, 2, 18), 
+            new DateOnly(2026, 2, 16),
+            new DateOnly(2026, 1, 3), 
+            new DateOnly(2026, 1, 2), 
+            new DateOnly(2026, 1, 1)
+        );
     }
 
     [Fact]

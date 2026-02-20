@@ -6,7 +6,7 @@ public interface IWeeklyTroutStockingReadRepository
 {
     Task<IReadOnlyList<WeeklyTroutStocking>> GetAllAsync(CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<WeeklyTroutStocking>> GetByLatestStockingDateAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<WeeklyTroutStocking>> GetByLatestReportAsync(CancellationToken cancellationToken);
 
     Task<IReadOnlyList<WeeklyTroutStocking>> SearchAsync(WeeklyTroutStockingQuery query, CancellationToken cancellationToken);
 

@@ -44,34 +44,50 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
             new()
             {
                 Id = 1,
-                ReportDates = "01/01/2024 - 01/05/2024",
-                StockingDate = new DateOnly(2024, 1, 1),
+                ReportDates = "01/01/2026 - 01/05/2026",
+                StockingDate = new DateOnly(2026, 1, 1),
                 WaterBody = "B",
                 County = "Fulton",
             },
             new()
             {
                 Id = 2,
-                ReportDates = "01/02/2024 - 01/06/2024",
-                StockingDate = new DateOnly(2024, 1, 2),
+                ReportDates = "01/02/2026 - 01/06/2026",
+                StockingDate = new DateOnly(2026, 1, 2),
                 WaterBody = "A",
                 County = "Fulton",
             },
             new()
             {
                 Id = 3,
-                ReportDates = "01/02/2024 - 01/06/2024",
-                StockingDate = new DateOnly(2024, 1, 3),
+                ReportDates = "01/02/2026 - 01/06/2026",
+                StockingDate = new DateOnly(2026, 1, 3),
                 WaterBody = "C",
                 County = "Cherokee",
             },
             new()
             {
                 Id = 4,
-                ReportDates = "01/02/2024 - 01/06/2024",
-                StockingDate = new DateOnly(2024, 1, 3),
+                ReportDates = "01/02/2026 - 01/06/2026",
+                StockingDate = new DateOnly(2026, 1, 3),
                 WaterBody = "D",
                 County = "Cherokee",
+            },
+            new()
+            {
+                Id = 5,
+                ReportDates = "2/16/2026 - 2/18/2026",
+                StockingDate = new DateOnly(2026, 2, 16),
+                WaterBody = "F",
+                County = "Cherokee",
+            },
+            new()
+            {
+                Id = 6,
+                ReportDates = "2/16/2026 - 2/18/2026",
+                StockingDate = new DateOnly(2026, 2, 18),
+                WaterBody = "E",
+                County = "York",
             });
         db.SaveChanges();
     }

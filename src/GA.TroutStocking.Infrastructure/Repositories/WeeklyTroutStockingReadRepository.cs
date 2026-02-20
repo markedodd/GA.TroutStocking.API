@@ -15,7 +15,7 @@ public sealed class WeeklyTroutStockingReadRepository(GaTroutDbContext dbContext
             .ThenBy(x => x.WaterBody)
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<WeeklyTroutStocking>> GetByLatestStockingDateAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<WeeklyTroutStocking>> GetByLatestReportAsync(CancellationToken cancellationToken)
     {
         var latestDate = await dbContext.WeeklyTroutStockings
             .AsNoTracking()
@@ -26,10 +26,22 @@ public sealed class WeeklyTroutStockingReadRepository(GaTroutDbContext dbContext
             return Array.Empty<WeeklyTroutStocking>();
         }
 
-        return await dbContext.WeeklyTroutStockings
+        var latestReportDates = await dbContext.WeeklyTroutStockings
             .AsNoTracking()
             .Where(x => x.StockingDate == latestDate.Value)
-            .OrderBy(x => x.WaterBody)
+            .Select(x => x.ReportDates)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (string.IsNullOrWhiteSpace(latestReportDates))
+        {
+            return Array.Empty<WeeklyTroutStocking>();
+        }
+
+        return await dbContext.WeeklyTroutStockings
+            .AsNoTracking()
+            .Where(x => x.ReportDates == latestReportDates)
+            .OrderByDescending(x => x.StockingDate)
+            .ThenBy(x => x.WaterBody)
             .ToListAsync(cancellationToken);
     }
 

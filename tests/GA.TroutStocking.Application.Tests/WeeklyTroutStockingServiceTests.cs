@@ -39,19 +39,20 @@ public sealed class WeeklyTroutStockingServiceTests
     {
         var data = new[]
         {
-            new WeeklyTroutStocking { Id = 10, StockingDate = new DateOnly(2024, 1, 5), WaterBody = "B", County = "C1" },
-            new WeeklyTroutStocking { Id = 11, StockingDate = new DateOnly(2024, 1, 5), WaterBody = "A", County = "C1" },
+            new WeeklyTroutStocking { Id = 12, ReportDates = "2/16/2026 - 2/18/2026", StockingDate = new DateOnly(2026, 2, 16), WaterBody = "C", County = "C2" },
+            new WeeklyTroutStocking { Id = 13, ReportDates = "2/16/2026 - 2/18/2026", StockingDate = new DateOnly(2026, 2, 18), WaterBody = "D", County = "C3" },
         };
 
-        _repository.Setup(r => r.GetByLatestStockingDateAsync(It.IsAny<CancellationToken>()))
+        _repository.Setup(r => r.GetByLatestReportAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(data.OrderBy(x => x.WaterBody).ToArray());
 
         var sut = new WeeklyTroutStockingService(_repository.Object, _logger.Object);
 
-        var results = await sut.GetLatestDateAsync(CancellationToken.None);
+        var results = await sut.GetLatestReportAsync(CancellationToken.None);
 
-        results.Select(x => x.Id).Should().ContainInOrder(11, 10);
-        results.All(x => x.StockingDate == new DateOnly(2024, 1, 5)).Should().BeTrue();
+        results.Select(x => x.Id).Should().ContainInOrder(12, 13);
+        results.All(x => x.StockingDate == new DateOnly(2026, 2, 16) || x.StockingDate == new DateOnly(2026, 2, 18)).Should().BeTrue();
+        results.All(x => x.ReportDates == "2/16/2026 - 2/18/2026").Should().BeTrue();
         _repository.VerifyAll();
     }
 

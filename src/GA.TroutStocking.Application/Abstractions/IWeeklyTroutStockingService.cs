@@ -4,7 +4,7 @@ public interface IWeeklyTroutStockingService
 {
     Task<IReadOnlyList<WeeklyTroutStockingDto>> GetAllAsync(CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<WeeklyTroutStockingDto>> GetLatestDateAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<WeeklyTroutStockingDto>> GetLatestReportAsync(CancellationToken cancellationToken);
 
     Task<IReadOnlyList<WeeklyTroutStockingDto>> SearchAsync(WeeklyTroutStockingQuery query, CancellationToken cancellationToken);
 

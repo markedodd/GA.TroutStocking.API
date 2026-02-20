@@ -19,12 +19,12 @@ public sealed class WeeklyTroutStockingController(
         return Ok(results);
     }
 
-    [HttpGet("latest-date")]
-    public async Task<ActionResult<IReadOnlyList<WeeklyTroutStockingDto>>> GetLatestDate(CancellationToken cancellationToken)
+    [HttpGet("latest-report")]
+    public async Task<ActionResult<IReadOnlyList<WeeklyTroutStockingDto>>> GetLatestReport(CancellationToken cancellationToken)
     {
-        logger.LogInformation("Endpoint GET /api/weeklytroutstocking/latest-date called");
-        var results = await service.GetLatestDateAsync(cancellationToken);
-        logger.LogInformation("Endpoint GetLatestDate returned {Count} records", results.Count);
+        logger.LogInformation("Endpoint GET /api/weeklytroutstocking/latest-report called");
+        var results = await service.GetLatestReportAsync(cancellationToken);
+        logger.LogInformation("Endpoint GetLatestReport returned {Count} records", results.Count);
         return Ok(results);
     }
 
